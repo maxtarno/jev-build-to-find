@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Build to find</title>
-<meta name="description" content="Draw the TypeSafe logo, and Jev looks for it among the 1,476 marks in Zach's puzzle.">
+<meta name="description" content="Draw the TypeSafe logo, and Jev looks for it among the 1,476 marks in @prodnotgod's puzzle.">
 <meta property="og:title" content="Build to find">
-<meta property="og:description" content="Draw the TypeSafe logo, and Jev looks for it among the 1,476 marks in Zach's puzzle.">
+<meta property="og:description" content="Draw the TypeSafe logo, and Jev looks for it among the 1,476 marks in @prodnotgod's puzzle.">
 <meta property="og:url" content="https://maxtarno.github.io/jev-build-to-find/">
 <meta property="og:image" content="https://maxtarno.github.io/jev-build-to-find/card.png">
 <meta property="og:image:width" content="1200">
@@ -105,7 +105,7 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
   .play { padding-top: 14px; }
   .play-grid { gap: 12px; }
   .panels { grid-template-columns: 1fr; gap: 12px; }
-  .keys { display: none; }
+  .keys { gap: 10px; font-size: 12px; }
   .status-line { margin-top: 10px; min-height: 0; }
   .status { min-height: 2.9em; } /* two lines kept, so the pad doesn't jump when the text changes */
   .status { font-size: 15px; }
@@ -142,7 +142,7 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
 <main id="top">
   <section class="top">
     <div class="wrap">
-      <span class="eyebrow">An entry for <a href="https://x.com/prodnotgod/status/2132626327610278035">Zach's Jev challenge</a></span>
+      <span class="eyebrow">An entry for <a href="https://x.com/prodnotgod/status/2132626327610278035">@prodnotgod's Jev challenge</a></span>
       <h1>Draw the logo. <em>Jev</em> looks for it.</h1>
       <p class="sub">You could also theoretically draw any other logo here. But why on earth would you do that?</p>
       <div class="modes" role="group" aria-label="What to draw">
@@ -159,7 +159,7 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
         <div class="win">
           <div class="win-bar"><span id="puz-title">puzzle.jpg · 1,476 marks</span><span class="pill" id="lock-pill" hidden>Locked</span></div>
           <div class="world loading" id="puz-world">
-            <canvas class="puzzle zoomable" id="puz" role="img" aria-label="Zach's puzzle, with Jev's options and pick drawn over it"></canvas>
+            <canvas class="puzzle zoomable" id="puz" role="img" aria-label="The puzzle, with Jev's options and pick drawn over it"></canvas>
           </div>
         </div>
         <div class="status-line">

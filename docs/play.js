@@ -62,9 +62,13 @@
         const p = pt(e), ed = at(p, 16);
         if (ed !== this.hover) { this.hover = ed; this.draw(); }
         const hit = inkReach ? at(p, inkReach) : 0;
-        if (hit && this.enabled) this.game.ink(hit, p);
+        if (!hit || !this.enabled) return;
+        if (inkReach === 16) { this.game.ink(hit, p); return; } // a tap
+        // a drag inks an edge only once it has stayed on it a moment, so a swipe across a corner piece doesn't draw it
+        const n = (this.dwell.get(hit) || 0) + 1; this.dwell.set(hit, n);
+        if (n >= 3) this.game.ink(hit, p);
       };
-      cv.addEventListener('pointerdown', e => { if (!this.enabled) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); this.down = true; move(e, 16); }, o);
+      cv.addEventListener('pointerdown', e => { if (!this.enabled) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); this.down = true; this.dwell = new Map(); move(e, 16); }, o);
       cv.addEventListener('pointermove', e => move(e, this.down ? 5 : 0), o);
       const up = () => { this.down = false; };
       cv.addEventListener('pointerup', up, o); cv.addEventListener('pointercancel', up, o);
@@ -234,12 +238,13 @@
 
   async function showMeter(key, a1, m1, a2, m2, run) {
     el.meter.classList.toggle('empty', m1 == null);
-    const scale = Math.max(a1, 2 * a2, 0.05) * 1.1;
-    M.lead.fill.style.setProperty('--w', m1 == null ? 0 : a1 / scale);
-    M.second.fill.style.setProperty('--w', m2 == null ? 0 : a2 / scale);
-    thr.style.left = (m2 == null ? 0 : (2 * a2 / scale) * 100) + '%';
-    M.lead.val.textContent = m1 == null ? '' : f2(a1);
-    M.second.val.textContent = m2 == null ? '' : f2(a2);
+    // bars in units of the runner-up: the leader locks past the dashed line (twice the runner-up) two looks in a row
+    const lead = m1 == null ? 0 : (a2 > 0 ? a1 / a2 : 3), SC = 2.5;
+    M.lead.fill.style.setProperty('--w', Math.min(1, lead / SC));
+    M.second.fill.style.setProperty('--w', m2 == null ? 0 : 1 / SC);
+    thr.style.left = (m1 == null ? 0 : 2 / SC * 100) + '%';
+    M.lead.val.textContent = m1 == null ? '' : `${lead >= 10 ? Math.round(lead) : lead.toFixed(1)}×`;
+    M.second.val.textContent = m2 == null ? '' : '1×';
     [...pips.querySelectorAll('i')].forEach((p, j) => p.classList.toggle('on', j < run));
     pips.setAttribute('aria-label', `${run} of 2 steps in a row at twice the runner-up`);
     const pc = await puzzle(key).catch(() => null);
@@ -264,7 +269,7 @@
       const val = document.createElement('span'); val.className = 'val'; val.textContent = f2(p);
       r.append(th, mid, val); rows.push([r, fill, p / max, th, m]);
     };
-    for (const [m, p] of top) row(m, p, m === pick ? 'Jev’s pick' : '');
+    for (const [m, p] of top) row(m, p, m === pick ? 'pick so far' : '');
     row(null, step.none, 'none of them');
     el.bars.replaceChildren(...rows.map(r => r[0]));
     requestAnimationFrame(() => requestAnimationFrame(() => rows.forEach(([, f, w]) => f.style.setProperty('--w', Math.max(0.004, w)))));
@@ -317,6 +322,41 @@
       }
       return out;
     }
+    // the fastest recorded runs that still fit the drawing: their next edges are the path to follow
+    function guideEdges() {
+      const set = new Set(drawn); let best = Infinity, out = new Set();
+      for (const r of runs) {
+        const st = r.steps[asks.length]; if (!st || !fits(r)) continue;
+        const want = r.order.slice(0, st.k);
+        if (![...set].every(e => want.includes(e))) continue;
+        const at = r.lock && r.lock[0] ? r.lock[0] : Infinity;
+        if (at > best) continue;
+        if (at < best) { best = at; out = new Set(); }
+        want.forEach(e => { if (!set.has(e)) out.add(e); });
+      }
+      return out;
+    }
+    // pen order, as in every recorded run: a new edge touches one already drawn
+    const touch = Array.from({ length: sh.n + 1 }, () => new Set());
+    for (let i = 0; i < sh.owner.length; i++) {
+      const e = sh.owner[i]; if (!e) continue;
+      const x = i % sh.w, y = (i - x) / sh.w;
+      for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+        const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= sh.w || yy >= sh.h) continue;
+        const f = sh.owner[yy * sh.w + xx]; if (f && f !== e) touch[e].add(f);
+      }
+    }
+    function touching() {
+      if (!drawn.length) return null;
+      const out = new Set(); for (const e of drawn) for (const f of touch[e]) if (!drawn.includes(f)) out.add(f);
+      return out;
+    }
+    // what glows: offline, the recorded paths; live, the fastest recorded path, or off it every edge that touches the drawing
+    function glowEdges() {
+      if (live === false) return allowedEdges();
+      const t = touching(), g = guideEdges(), on = t ? new Set([...g].filter(e => t.has(e))) : g;
+      return on.size ? on : t;
+    }
     const nextAt = () => Math.min(sh.n, (asks.length ? asks[asks.length - 1].k : 0) + 2);
     const lastK = () => (asks.length ? asks[asks.length - 1].k : 0);
 
@@ -342,13 +382,14 @@
           : `${offlineText()}, and this drawing is new to Jev. Start over to follow a drawing it has already answered.`);
         return;
       }
-      const left = nextAt() - drawn.length;
-      if (!drawn.length) setStatus(mode === 'spot' ? 'The logo is somewhere else in this puzzle. Draw two edges, and Jev takes its first look.' : 'Draw two edges, and Jev takes its first look.');
+      const left = nextAt() - drawn.length, glow = tracePad.allowed && tracePad.allowed.size;
+      const first = glow ? 'Draw along a glowing edge. Jev looks after every two.' : 'Draw two edges, and Jev takes its first look.';
+      if (!drawn.length) setStatus(mode === 'spot' ? `The logo is somewhere else in this puzzle. ${first}` : first);
       else setStatus(left === 1 ? 'One more edge, then Jev looks.' : 'Two more edges, then Jev looks again.');
     }
     function syncButtons() {
       const n = mode === 'free' ? freePad.strokes.length : drawn.length;
-      el.undo.hidden = !(!busy && !lock && (mode === 'free' ? n > 0 && live !== false : drawn.length > lastK()));
+      el.undo.hidden = !(!busy && !lock && (mode === 'free' ? n > 0 && live !== false : drawn.length > 0));
       el.move.hidden = mode !== 'spot';
       el.padK.textContent = mode === 'free' ? plural(n, 'stroke', 'strokes') : `${n} / ${sh.n}`;
     }
@@ -363,10 +404,9 @@
       el.puzWorld.classList.remove('scanning');
       el.padNote.hidden = !(mode === 'free' && live === false);
       el.padNote.textContent = 'Freehand drawings need live Jev.';
-      pv.locked = false; if (pv.zoomed()) pv.fit(500); pv.set(null, false);
-      showMeter(key, 0, null, 0, null, 0);
-      el.bars.innerHTML = '<p class="bars-empty">Jev’s options show up here after its first look.</p>';
-      if (mode !== 'free') tracePad.setAllowed(live === false ? allowedEdges() : null);
+      pv.locked = false; if (pv.zoomed()) pv.fit(500);
+      clearAnswers();
+      if (mode !== 'free') tracePad.setAllowed(glowEdges());
       syncButtons(); prompt();
       if (live === false && API && why !== 'visitor_hour' && performance.now() - lastHealth > 20000) health();
     }
@@ -375,7 +415,7 @@
       lastHealth = performance.now();
       let ok = false;
       try { const r = await fetch(API + '/health', { signal: AbortSignal.timeout(25000) }); ok = !!(await r.json()).live; } catch (e) { ok = false; }
-      if (ok && live === false) { live = null; why = null; if (!drawn.length && !freePad.strokes.length && !busy) reset(); else { tracePad.setAllowed(null); prompt(); } }
+      if (ok && live === false) { live = null; why = null; if (!drawn.length && !freePad.strokes.length && !busy) reset(); else { if (mode !== 'free') tracePad.setAllowed(glowEdges()); prompt(); } }
       else if (!ok && live !== true) {
         live = false; why = why || 'unreachable';
         if (!busy) { if (mode !== 'free') tracePad.setAllowed(allowedEdges()); else { freePad.enabled = false; el.padNote.hidden = false; } syncButtons(); prompt(); }
@@ -420,11 +460,12 @@
 
     function ink(e, p) {
       if (busy || lock || drawn.includes(e) || drawn.length >= nextAt()) return;
-      if (tracePad.allowed && !tracePad.allowed.has(e)) return;
+      if (live === false) { if (tracePad.allowed && !tracePad.allowed.has(e)) return; }
+      else { const t = touching(); if (t && !t.has(e)) return; }
       drawn.push(e);
       tracePad.set(drawn, p);
       if (drawn.length >= nextAt()) { tracePad.down = false; ask(); }
-      else { if (live === false) tracePad.setAllowed(allowedEdges()); syncButtons(); prompt(); }
+      else { tracePad.setAllowed(glowEdges()); syncButtons(); prompt(); }
     }
 
     function strokeEnd() {
@@ -500,7 +541,7 @@
     async function answer(step, source, my, k, set) {
       const free = mode === 'free';
       if (my !== gen) return;
-      if (live === null && source !== 'recorded') live = true;
+      if (live === null && (source === 'live' || source === 'cached')) live = true;
       asks.push({ k, set, step });
       for (const [m, p] of step.cand) acc.set(m, (acc.get(m) || 0) + p);
       const sorted = [...acc.entries()].sort((a, b) => b[1] - a[1]);
@@ -512,7 +553,7 @@
       pv.set({ cands: step.cand, pick: m1, locked: !!lock, label: lock ? 'Locked' : 'Jev’s pick', heat: step.noul || null });
       showMeter(key, a1, m1, a2, m2, streak[1]);
       showOptions(key, step, m1);
-      const how = source === 'live' ? `Jev answered in <span class="num">${(step.wall / 1000).toFixed(1)} s</span>.` : 'Jev has answered this drawing before.';
+      const how = source === 'live' ? `Jev answered in <span class="num">${(step.wall / 1000).toFixed(1)}</span>&#8239;s.` : 'Jev has answered this drawing before.';
       const next = free ? 'Keep drawing.' : 'Draw two more edges.';
       busy = false; el.cv.classList.remove('busy');
       const after = free ? `after ${plural(k, 'stroke', 'strokes')}` : `after ${k} of ${sh.n} edges`;
@@ -536,11 +577,26 @@
         setStatus(`<b>No lock</b> with all ${sh.n} edges drawn.`); say(el.status.textContent);
       } else {
         pad().enabled = true;
-        if (!free && live === false) tracePad.setAllowed(allowedEdges());
+        if (!free) tracePad.setAllowed(glowEdges());
         setStatus(`${how} ${next}`); say(`Jev answered. Its pick so far is mark ${m1}.`);
       }
       syncButtons();
       if (free && pending && freePad.strokes.length !== k) ask();
+    }
+
+    // the running pick from these looks only
+    function rewind(list) {
+      asks = list; acc = new Map(); streak = [null, 0];
+      for (const a of asks) {
+        for (const [m, p] of a.step.cand) acc.set(m, (acc.get(m) || 0) + p);
+        const [[m1, a1], [, a2] = [null, 0]] = [...acc.entries()].sort((x, y) => y[1] - x[1]);
+        streak = a1 >= 2 * a2 && streak[0] === m1 ? [m1, streak[1] + 1] : (a1 >= 2 * a2 ? [m1, 1] : [null, 0]);
+      }
+      carry = asks.length ? asks[asks.length - 1].step.keep : [];
+    }
+    function clearAnswers() {
+      pv.set(null, false); showMeter(key, 0, null, 0, null, 0);
+      el.bars.innerHTML = '<p class="bars-empty">Jev’s options show up here after its first look.</p>';
     }
 
     el.again.addEventListener('click', () => reset());
@@ -551,21 +607,19 @@
       if (mode === 'free') {
         freePad.undo(); const n = freePad.strokes.length;
         if (!n) { reset(); return; }
-        asks = asks.filter(a => a.k <= n);
-        const redo = asks.length && asks[asks.length - 1].k === n ? asks.pop() : null; // this drawing was asked already
-        acc = new Map(); streak = [null, 0];
-        for (const a of asks) {
-          for (const [m, p] of a.step.cand) acc.set(m, (acc.get(m) || 0) + p);
-          const [[m1, a1], [, a2] = [null, 0]] = [...acc.entries()].sort((x, y) => y[1] - x[1]);
-          streak = a1 >= 2 * a2 && streak[0] === m1 ? [m1, streak[1] + 1] : (a1 >= 2 * a2 ? [m1, 1] : [null, 0]);
-        }
-        carry = asks.length ? asks[asks.length - 1].step.keep : [];
-        if (redo) answer(redo.step, 'cached', gen, n, redo.set); else ask();
+        const kept = asks.filter(a => a.k <= n), last = kept[kept.length - 1];
+        if (last && last.k === n) { rewind(kept.slice(0, -1)); answer(last.step, 'again', gen, n, last.set); } // asked already
+        else { rewind(kept); ask(); }
         syncButtons(); return;
       }
-      if (drawn.length <= lastK()) return;
+      if (!drawn.length) return;
       drawn.pop(); tracePad.set(drawn, null);
-      if (live === false) tracePad.setAllowed(allowedEdges());
+      if (drawn.length < lastK()) { // the edge was part of a look: take that look back, and show the one before it
+        const kept = asks.filter(a => a.k <= drawn.length), last = kept[kept.length - 1];
+        if (last) { rewind(kept.slice(0, -1)); answer(last.step, 'again', gen, last.k, last.set); }
+        else { rewind([]); clearAnswers(); }
+      }
+      tracePad.enabled = true; tracePad.setAllowed(glowEdges());
       syncButtons(); prompt();
     });
     el.finish.addEventListener('click', async () => {

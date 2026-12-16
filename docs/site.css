@@ -96,7 +96,8 @@ section { padding: 104px 0; border-top: 1px solid var(--line); }
 .inset { position: absolute; left: 16px; top: 16px; width: clamp(120px, 19%, 210px); background: rgba(0, 0, 0, .78); border: 1px solid rgba(255, 255, 255, .16); border-radius: 0; padding: 8px; backdrop-filter: blur(6px); }
 .inset canvas { width: 100%; aspect-ratio: 1; border-radius: 0; }
 .inset .cap { display: flex; justify-content: space-between; gap: 8px; color: rgba(255, 255, 255, .72); font: 500 11.5px/1 var(--mono); margin: 2px 2px 8px; }
-.inset .cap b { color: #fff; font-weight: 500; }
+.inset .cap b { color: #fff; font-weight: 500; white-space: nowrap; }
+.inset .cap span { white-space: nowrap; }
 .fig-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 14px; color: var(--muted); font-size: 14px; }
 .fig-foot .spacer { flex: 1; }
 .fig-foot .status { flex: 1 1 280px; }
@@ -122,7 +123,7 @@ section { padding: 104px 0; border-top: 1px solid var(--line); }
 .chip:hover { color: var(--ink); border-color: color-mix(in srgb, var(--ink) 30%, var(--line)); }
 .chip[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 @media (pointer: coarse) { .chip { min-height: 44px; } }
-.seg { display: inline-flex; padding: 3px; gap: 3px; background: var(--panel-2); border-radius: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; align-self: flex-start; }
+.seg { display: inline-flex; flex-wrap: wrap; padding: 3px; gap: 3px; background: var(--panel-2); border-radius: 0; max-width: 100%; align-self: flex-start; }
 .seg .chip { white-space: nowrap; }
 .seg .chip { border: 0; }
 .seg .chip[aria-pressed=true] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
