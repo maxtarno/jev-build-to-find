@@ -1,0 +1,5 @@
+cache/
+results/sketch-*.png
+__pycache__/
+/calls.jsonl
+input/
