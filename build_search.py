@@ -24,6 +24,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+import inputs
 import jev
 import puzzles as P
 import strokes as S
@@ -132,6 +133,7 @@ def run(name, img, truth_box, start_edge):
 
 
 def main(which="first"):
+    inputs.ensure()
     img0 = Image.open(HERE / "input/puzzle.jpg").convert("RGB")
     if which == "first":
         jobs = [("posted", img0, P.LOGO_BOX, e) for e in (1, 6, 11, 16, 21, 26)]

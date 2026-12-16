@@ -10,6 +10,7 @@ import hashlib
 import io
 import json
 import os
+import threading
 import time
 import uuid
 from pathlib import Path
@@ -44,10 +45,16 @@ class Assets:
         return ref
 
 
+_tokens = None  # logged input tokens, read from LOG once and then kept up to date in memory
+_lock = threading.Lock()
+
+
 def spend() -> float:
-    if not LOG.exists():
-        return 0.0
-    return sum(json.loads(l).get("input_tokens") or 0 for l in LOG.open()) * PRICE_PER_TOKEN
+    global _tokens
+    with _lock:
+        if _tokens is None:
+            _tokens = sum(json.loads(l).get("input_tokens") or 0 for l in LOG.open()) if LOG.exists() else 0
+        return _tokens * PRICE_PER_TOKEN
 
 
 def _without_pixels(obj):
@@ -81,7 +88,10 @@ def ask(state, questions: dict, assets: Assets, tag: str = "") -> dict:
         time.sleep(2 ** attempt)
     data = r.json() if r.headers.get("content-type", "").startswith("application/json") else {"text": r.text[:500]}
     tokens = (data.get("usage") or {}).get("input_tokens") if r.status_code == 200 else None
-    with LOG.open("a") as f:
+    spend()
+    global _tokens
+    with _lock, LOG.open("a") as f:
+        _tokens += tokens or 0
         f.write(json.dumps({"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "tag": tag, "status": r.status_code,
                             "seconds": round(time.perf_counter() - t0, 2), "input_tokens": tokens,
                             "questions": _without_pixels(questions), "answers": data.get("answers"),

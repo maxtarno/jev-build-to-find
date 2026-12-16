@@ -36,6 +36,8 @@ def screen(img, boxes, sketch, tag, ask=None):
 
 
 def main(order_seed=0, steps=(3, 6, 9, 13, 18, 27), style="bands"):
+    import inputs
+    inputs.ensure()
     img = Image.open(HERE / "input/puzzle.jpg").convert("RGB")
     logo = Image.open(HERE / "input/logo.png").convert("RGB")
     boxes = find_marks(img)

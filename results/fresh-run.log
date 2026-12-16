@@ -1,0 +1,18 @@
+fresh7016 start 1 k= 2: logo Choice 0.07 rank 1  top [0.07, 0.07, 0.06]  none 0.43  $3.282
+fresh7016 start 1 k= 4: logo Choice 0.44 rank 1  top [0.44, 0.06, 0.03]  none 0.11  $3.303
+fresh7016 start 1 k= 6: logo Choice 0.14 rank 1  top [0.14, 0.06, 0.04]  none 0.37  $3.325
+fresh7016 start 1 k= 8: logo Choice 0.32 rank 1  top [0.32, 0.05, 0.05]  none 0.28  $3.347
+fresh7016 start 1 k=10: logo Choice 0.11 rank 1  top [0.11, 0.07, 0.06]  none 0.36  $3.369
+fresh7016 start 1 k=12: logo Choice 0.09 rank 1  top [0.09, 0.06, 0.05]  none 0.38  $3.390
+fresh7016 start 1 k=14: logo Choice 0.09 rank 1  top [0.09, 0.05, 0.04]  none 0.26  $3.412
+fresh7016 start 1 k=16: logo Choice 0.09 rank 1  top [0.09, 0.07, 0.04]  none 0.29  $3.434
+fresh7016 start 1 k=18: logo Choice 0.08 rank 1  top [0.08, 0.05, 0.05]  none 0.23  $3.456
+fresh7016 start 1 k=20: logo Choice 0.19 rank 1  top [0.19, 0.06, 0.05]  none 0.26  $3.477
+fresh7016 start 1 k=22: logo Choice 0.22 rank 1  top [0.22, 0.06, 0.04]  none 0.33  $3.499
+fresh7016 start 1 k=24: logo Choice 0.12 rank 1  top [0.12, 0.09, 0.07]  none 0.44  $3.521
+fresh7016 start 1 k=26: logo Choice 0.15 rank 1  top [0.15, 0.05, 0.04]  none 0.41  $3.543
+fresh7016 start 1 k=27: logo Choice 0.42 rank 1  top [0.42, 0.07, 0.06]  none 0.18  $3.564
+==> fresh7016 start 1: found at 4 of 27 edges, right mark: True
+fresh7017 start 6 k= 2: logo Choice 0.04 rank 2  top [0.06, 0.04, 0.04]  none 0.31  $3.586
+fresh7017 start 6 k= 4: logo Choice 0.27 rank 1  top [0.27, 0.12, 0.07]  none 0.07  $3.608
+(stopped here: the account ran out of Jev credits; resumed in fresh-run2.log)
