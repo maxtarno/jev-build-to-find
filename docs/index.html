@@ -61,7 +61,7 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
 .keys { display: inline-flex; gap: 14px; color: var(--muted); font-size: 13px; margin-left: auto; }
 .win-bar .pill { font: 600 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 4px 6px; background: var(--pick); color: var(--on-pick); }
 .win-bar .pill[hidden] { display: none; }
-#pad-ref { width: 24px; height: 24px; margin: -4px 10px -4px auto; }
+#pad-ref { position: absolute; top: 10px; right: 10px; width: 22%; aspect-ratio: 1; padding: 6px; border: 1px solid rgba(255, 255, 255, .28); pointer-events: none; }
 #pad-ref[hidden] { display: none; }
 
 .scanning::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(255, 207, 92, .22), transparent) no-repeat; background-size: 30% 100%; animation: scan 1.1s linear infinite; }
@@ -171,10 +171,11 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
 
       <div class="pad-col">
         <div class="win">
-          <div class="win-bar"><span id="pad-title">your drawing</span><canvas id="pad-ref" width="48" height="48" hidden aria-hidden="true"></canvas><b id="pad-k">0 / 27</b></div>
+          <div class="win-bar"><span id="pad-title">your drawing</span><b id="pad-k">0 / 27</b></div>
           <div class="pad-wrap" id="pad-world">
             <canvas id="pad" width="800" height="800" tabindex="0" role="application" aria-label="Drawing pad"></canvas>
             <canvas id="pad-allow" width="400" height="400" hidden></canvas>
+            <canvas id="pad-ref" width="176" height="176" hidden role="img" aria-label="The TypeSafe logo, to draw from"></canvas>
             <p class="pad-note" id="pad-note" hidden></p>
           </div>
         </div>

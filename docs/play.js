@@ -280,12 +280,14 @@
     const tracePad = new TracePad(el.cv, sh, { ink: (e, p) => ink(e, p) });
     const freePad = new FreePad(el.cv, { strokeStart: () => clearTimeout(lookTimer), strokeEnd: () => strokeEnd() });
     let lookTimer = 0;
-    // the logo, small, in the freehand pad's title bar: something to draw from
+    // the logo in the freehand pad's corner, to draw from (Jev sees only the strokes)
     {
       const ref = $('#pad-ref'), g = ref.getContext('2d'), m = mkCanvas(sh.w, sh.h), mg = m.getContext('2d');
       const im = mg.createImageData(sh.w, sh.h);
       for (let i = 0; i < sh.owner.length; i++) if (sh.owner[i]) { im.data.set([W.ink[0], W.ink[1], W.ink[2], 255], i * 4); }
-      mg.putImageData(im, 0, 0); g.imageSmoothingQuality = 'high'; g.drawImage(m, 0, 0, ref.width, ref.height);
+      mg.putImageData(im, 0, 0); g.imageSmoothingQuality = 'high';
+      const f = Math.min(ref.width / sh.w, ref.height / sh.h), dw = sh.w * f, dh = sh.h * f;
+      g.drawImage(m, (ref.width - dw) / 2, (ref.height - dh) / 2, dw, dh);
     }
 
     // live: null = not known yet, true = answered, false = off (why: unreachable, budget, hour, visitor_hour)
