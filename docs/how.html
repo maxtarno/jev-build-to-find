@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works · Build to find</title>
+<meta name="description" content="Draw the TypeSafe logo edge by edge and watch Jev's running pick lock onto the real one among 1,476 marks.">
+<meta property="og:title" content="Find the logo by building it">
+<meta property="og:description" content="Draw the TypeSafe logo edge by edge and watch Jev's running pick lock onto the real one among 1,476 marks.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('js');
+try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.4 1.7l.5.8"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol>
+</svg>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="./">Build to find</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="./">Draw it</a><a href="#how">How it works</a><a href="#runs">Every run</a><a href="#controls">Controls</a><a href="#results">Results</a>
+    </nav>
+    <a class="btn bar-code" href="https://github.com/maxtarno/jev-build-to-find">Code <svg class="icon"><use href="#i-out"/></svg></a>
+    <button class="icon-btn" id="theme" aria-label="Switch between light and dark">
+      <svg class="icon theme-light"><use href="#i-moon"/></svg><svg class="icon theme-dark"><use href="#i-sun"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+      <div class="hero-text">
+        <div class="reveal">
+          <span class="eyebrow">An entry for <a href="https://x.com/prodnotgod/status/2132626327610278035">Zach's Jev challenge</a></span>
+          <h1>Find the logo by <em>building</em> it</h1>
+        </div>
+        <p class="lede reveal">Zach's puzzle hides the TypeSafe logo among 1,476 marks. I drew the logo two edges at a time, and after each step Jev picked which mark could be the finished version. Its running pick locked onto the real logo in all 18 runs, before the drawing was done.</p>
+        <div class="btns reveal">
+          <a class="btn primary" href="./">Draw it yourself <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn" href="#how">How it works</a>
+        </div>
+      </div>
+
+      <figure class="reveal hero-figure" style="margin:0">
+        <div class="world hero-fig loading" id="hero-fig">
+          <canvas class="puzzle zoomable" id="hero-canvas" role="img" aria-label="The puzzle, with Jev's options and running pick drawn over it"></canvas>
+          <div class="inset">
+            <div class="cap"><span>Sketch</span><b id="hero-k">0 / 27</b></div>
+            <canvas id="hero-sketch" width="400" height="400" role="img" aria-label="The partial sketch of the logo"></canvas>
+          </div>
+        </div>
+        <figcaption class="fig-foot">
+          <span class="status" id="hero-status"></span>
+          <span class="keys">
+            <span class="key"><i class="k-cand"></i>Jev's options</span>
+            <span class="key"><i class="k-pick"></i>Running pick</span>
+            <button class="btn" id="hero-replay"><svg class="icon"><use href="#i-replay"/></svg>Replay</button>
+          </span>
+        </figcaption>
+      </figure>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat"><b>18 of 18</b><span>runs locked onto the real logo</span></div>
+        <div class="stat"><b>6 to 20</b><span>of the logo's 27 edges drawn at lock</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="prose reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>How the search works</h2>
+        <p>Jev sees the logo as a sketch that grows two edges at a time, up to the full outline at 27 edges. In every run, its pick locked before the drawing was finished.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal">
+          <div>
+            <div class="step-num">01</div>
+            <h3>Split the logo into edges</h3>
+            <p>The logo is isometric, so every edge is vertical, falling or rising. Thinning it to a one-pixel line and grouping the line by direction gives 27 edges.</p>
+            <p>I draw them in pen order, so each new edge touches one already drawn, as a thin magenta outline on black, the way the puzzle draws its marks.</p>
+          </div>
+          <div>
+            <div class="edge-fig">
+              <div class="world" style="position:relative">
+                <div class="cap"><span>Edges</span><b id="edge-hover">27</b></div>
+                <canvas class="edges-canvas" id="edges-canvas" width="400" height="400" role="img" aria-label="The logo's 27 edges, coloured by direction"></canvas>
+                <div class="tip" id="edge-tip"></div>
+              </div>
+              <div class="world">
+                <div class="cap"><span>What Jev sees</span><b id="edge-k">6 / 27</b></div>
+                <canvas id="edge-sketch" width="400" height="400" role="img" aria-label="The sketch for the edges drawn so far"></canvas>
+              </div>
+            </div>
+            <div class="fam-key"><span><i style="background:#a78bfa"></i>Vertical</span><span><i style="background:#fb923c"></i>Falling</span><span><i style="background:#4ade80"></i>Rising</span></div>
+            <div class="ctrl-row">
+              <span class="label">Pen starts at</span>
+              <div class="chips" id="edge-starts"></div>
+              <span class="label">Edges drawn</span>
+              <input type="range" id="edge-range" min="1" max="27" value="6" aria-label="Edges drawn">
+            </div>
+          </div>
+        </div>
+
+        <div class="step reveal">
+          <div>
+            <div class="step-num">02</div>
+            <h3>Cut the puzzle into marks</h3>
+            <p>A mark is any connected magenta region 10 to 60 px across. That gives 1,476 of them, the logo among them. No model is involved in this part.</p>
+          </div>
+          <div>
+            <div class="world loading" id="marks-fig">
+              <canvas class="puzzle zoomable" id="marks-canvas" role="img" aria-label="The puzzle with all 1,476 marks boxed"></canvas>
+            </div>
+            <div class="fig-foot"><span class="mono">1,476 marks</span></div>
+          </div>
+        </div>
+
+        <div class="step reveal">
+          <div>
+            <div class="step-num">03</div>
+            <h3>Ask Jev, twice a step</h3>
+            <p>Every two edges, Jev screens all 1,476 marks with a Noul question, a yes or no answered as a probability:</p>
+            <blockquote class="ask">`sketch` is part of a logo, drawn so far: some of its lines are still missing. If this mark is that logo, every line in `sketch` appears in the mark, and the mark may have more. Does this mark contain the drawing in `sketch`?</blockquote>
+            <p>The 60 marks that score highest, plus the previous step's top 5, go into one Choice with a "none" option. It's asked in three option orders and averaged:</p>
+            <blockquote class="ask">`sketch` is an unfinished drawing of a logo: some of its lines are still missing. Which option could be the finished logo? It may be drawn as a thin outline in a different colour.</blockquote>
+            <p>On its own, the screen is weak. Across all 18 runs the real logo was outside its top 60 at 85 of 252 steps, and at 68 of those it reached the Choice only because it had made the previous step's top 5.</p>
+          </div>
+          <div class="panel">
+            <div class="ctrl-row" style="margin-top:0;margin-bottom:14px">
+              <span class="label">Edges drawn</span>
+              <input type="range" id="ask-range" min="0" max="13" value="1" aria-label="Edges drawn">
+            </div>
+            <p class="label">Noul screen, all 1,476 marks</p>
+            <div class="strip-wrap"><canvas class="strip" id="strip" role="img" aria-label="Noul scores of every mark"></canvas></div>
+            <p class="readout" id="strip-read"></p>
+            <div class="fam-key" style="margin-top:6px"><span class="key"><i style="background:var(--cand);border-radius:50%"></i>Top 60, sent to the Choice</span><span class="key"><i class="k-truth"></i>The real logo</span></div>
+            <p class="label" style="margin-top:24px">Choice among <span id="ask-n">63</span> options</p>
+            <div class="bars" id="ask-bars"></div>
+          </div>
+        </div>
+
+        <div class="step reveal">
+          <div>
+            <div class="step-num">04</div>
+            <h3>Add the steps up</h3>
+            <p>Single steps are noisy. With the pen starting at edge 1, the logo's share went 0.54, 0.14 and 0.40 over three steps. So each mark's shares are added across steps, and the pick locks when the leader has at least twice the runner-up's total at two steps in a row.</p>
+            <p>Where the pen starts matters. With the pen starting at edge 11, the logo got 0.02 in the first Choice and wasn't among the options at the next two steps, and the lock came at 16 edges.</p>
+          </div>
+          <div class="panel">
+            <div class="seg" id="sum-runs" style="margin-bottom:16px"></div>
+            <svg class="chart" id="sum-chart" data-h="260" role="img" aria-label="Running totals of Choice shares"></svg>
+            <div class="fam-key"><span class="key"><i style="background:var(--pick);height:3px"></i>Locked mark</span><span class="key"><i style="border-top:2px dashed var(--muted);height:0"></i>Twice the runner-up</span><span class="key"><i style="background:var(--muted);height:2px;opacity:.6"></i>Other marks</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="runs">
+    <div class="wrap">
+      <div class="prose reveal">
+        <span class="eyebrow">Every run</span>
+        <h2>Replay any run</h2>
+      </div>
+      <div class="ex reveal" id="ex">
+        <div class="ex-top">
+          <a class="back" id="ex-back" href="#controls" hidden><svg class="icon"><use href="#i-back"/></svg>Back to the controls</a>
+          <div class="seg" id="ex-groups" role="group" aria-label="Puzzle set"></div>
+          <div class="chips" id="ex-runs" role="group" aria-label="Run"></div>
+        </div>
+        <div class="ex-main">
+          <div class="ex-left">
+            <div class="world">
+              <div class="game-k"><span>Sketch</span><b id="ex-k">2 / 27</b></div>
+              <canvas id="ex-sketch" width="400" height="400" role="img" aria-label="The sketch at this step"></canvas>
+            </div>
+            <div class="ex-ctl">
+              <div class="transport">
+                <button class="round" id="ex-prev" aria-label="Previous step"><svg class="icon"><use href="#i-left"/></svg></button>
+                <button class="round big" id="ex-play" aria-label="Play"><svg class="icon"><use href="#i-play"/></svg></button>
+                <button class="round" id="ex-next" aria-label="Next step"><svg class="icon"><use href="#i-right"/></svg></button>
+                <input type="range" id="ex-range" min="0" max="13" value="0" aria-label="Edges drawn">
+              </div>
+              <div class="ex-step"><span>Edges drawn</span><b id="ex-kk">2 of 27</b></div>
+              <div class="ex-state" id="ex-state" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="ex-right">
+            <div class="world loading" id="ex-fig">
+              <canvas class="puzzle zoomable" id="ex-canvas" role="img" aria-label="The puzzle for this run"></canvas>
+            </div>
+            <div class="ex-tools">
+              <button class="btn" id="ex-zoom"><svg class="icon"><use href="#i-zoom"/></svg>Zoom to the pick</button>
+              <label class="check"><input type="checkbox" id="ex-truth">Show the real logo</label>
+              <span class="spacer" style="flex:1"></span>
+              <span class="key"><i class="k-cand"></i>Options</span>
+              <span class="key"><i class="k-pick"></i>Running pick</span>
+              <span class="key"><i class="k-truth"></i>Real logo</span>
+            </div>
+          </div>
+        </div>
+        <div class="ex-bottom">
+          <div class="panel">
+            <p class="label">This step's Choice</p>
+            <div class="bars" id="ex-bars"></div>
+          </div>
+          <div class="panel">
+            <p class="label">Running totals</p>
+            <svg class="chart" id="ex-chart" data-h="240" role="img" aria-label="Running totals of Choice shares for this run"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="controls">
+    <div class="wrap">
+      <div class="prose reveal">
+        <span class="eyebrow">Controls</span>
+        <h2>Does Jev just pick the line drawing?</h2>
+        <p>The real logo is one of the two least-filled marks in the puzzle, so Jev might favour the thin line drawing whatever the sketch shows. To check, I ran the same search on the posted puzzle with sketches of two shapes that aren't the logo, drawn the same way.</p>
+      </div>
+      <div class="cards">
+        <div class="card reveal">
+          <div class="world"><canvas id="card-logo" width="400" height="400" role="img" aria-label="The logo, fully drawn"></canvas></div>
+          <h3>The logo</h3>
+          <p><span class="verdict ok">Locked</span>On the real logo at 6 of 27 edges, pen starting at edge 1.</p>
+          <button class="btn" data-replay="posted-e01">Replay <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="card reveal">
+          <div class="world"><canvas id="card-cube" width="400" height="400" role="img" aria-label="The cube sketch, fully drawn"></canvas></div>
+          <h3>A cube</h3>
+          <p><span class="verdict">No lock</span>The TypeSafe mark led for three steps, never by more than 1.4 times the runner-up, and its share fell from 0.16 to 0.05.</p>
+          <button class="btn" data-replay="control-cube">Replay <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="card reveal">
+          <div class="world"><canvas id="card-stairs" width="400" height="400" role="img" aria-label="The staircase sketch, fully drawn"></canvas></div>
+          <h3>A staircase</h3>
+          <p><span class="verdict">Wrong lock</span>The TypeSafe mark led the running total at 4 edges but never got more than 0.03 at a single step. The lock went to a hexagon outline at 12 of 13 edges.</p>
+          <button class="btn" data-replay="control-stairs">Replay <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="prose reveal">
+        <p>So line drawings get a head start when the puzzle has no exact match for the sketch, and the lock rule can't say "not in this picture". The cube run ended with a hexagon with inner lines in front, which looks like a cube, so neither control tests a sketch with nothing like it in the puzzle. "None" ran higher in the controls (a median of 0.37 for the cube and 0.51 for the staircase, against 0.28 in the real runs), but I haven't turned that into a rule.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="wrap">
+      <div class="prose reveal">
+        <span class="eyebrow">Results</span>
+        <h2>Where each run locked</h2>
+      </div>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Puzzle</th><th>Runs</th><th>Pen starts at</th><th>Locked on the real logo</th><th>Edges drawn at lock (of 27)</th></tr></thead>
+          <tbody>
+            <tr><td>As posted</td><td class="num">6</td><td>6 different edges</td><td class="num">6 of 6</td><td class="num">6, 6, 12, 16, 18, 20</td></tr>
+            <tr><td>Logo moved to 6 other spots</td><td class="num">6</td><td>the same edge</td><td class="num">6 of 6</td><td class="num">6 in every run</td></tr>
+            <tr><td>Logo moved to 6 new spots, lock rule committed before their first Choice came back</td><td class="num">6</td><td>6 different edges</td><td class="num">6 of 6</td><td class="num">6, 6, 12, 14, 14, 18</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose reveal">
+        <p>No run locked onto a wrong mark, and at no step in any run, 252 in all, did Jev give a wrong mark at least 0.3 and three times the runner-up. I chose the lock rule after the first 12 runs and committed it to git before any of the 6 runs on new spots had returned a Choice.</p>
+        <h3 style="margin-top:32px">Limits</h3>
+        <ul class="limits">
+          <li>Every puzzle is the posted image, sometimes with the logo moved. A moved logo replaces a filled icon at between 85% and 115% of its size, and another filled icon covers its old spot. Every other mark is the same in all of them.</li>
+          <li>The test on new spots is 6 runs, and the controls are two shapes on one puzzle.</li>
+          <li>At a single step Jev is unsure: the logo usually gets 0.1 to 0.5 and "none" 0.1 to 0.4. The lock depends on adding the steps up.</li>
+          <li>A run costs 25 to 30 cents of Jev calls.</li>
+        </ul>
+        <div class="btns">
+          <a class="btn primary" href="https://github.com/maxtarno/jev-build-to-find">Code and the recorded answers <svg class="icon"><use href="#i-out"/></svg></a>
+          <a class="btn" href="https://github.com/maxtarno/jev-build-to-find#readme">The full write-up <svg class="icon"><use href="#i-out"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Max Tarnopolsky, for <a href="https://x.com/prodnotgod/status/2132626327610278035">@prodnotgod's challenge</a>, December 2026</span>
+    <a href="https://github.com/maxtarno/jev-build-to-find">github.com/maxtarno/jev-build-to-find</a>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="lib.js"></script>
+<script src="how.js"></script>
+</body>
+</html>
