@@ -28,9 +28,9 @@ services:
       - key: TYPESAFE_API_KEY
         sync: false
       - key: LIVE_BUDGET_USD
-        value: "25"
+        value: "10"
       - key: LIVE_USD_PER_HOUR
-        value: "4"
+        value: "2"
       - key: LIVE_STEPS_PER_HOUR
         value: "40"
       - key: LIVE_STATE
