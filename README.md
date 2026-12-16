@@ -8,6 +8,8 @@ I draw the logo one edge at a time, and after every step Jev picks which of the 
 
 The GIF is one run: the posted puzzle, with the pen starting at the top of the logo's central vertical edge.
 
+**Draw it yourself:** [maxtarno.github.io/jev-build-to-find](https://maxtarno.github.io/jev-build-to-find). Trace the logo on the posted puzzle or on one with the logo moved, or draw freehand. After every two edges, or each time you stop drawing, Jev answers the same two questions about your drawing, live. [How it works](https://maxtarno.github.io/jev-build-to-find/how.html) replays every run.
+
 ## How it works
 
 1. Split the logo into its 27 straight edges. Thin it to a one-pixel centre line, then group the line by direction. The logo is isometric, so every edge is vertical, rising or falling. Four of the 27 are short corner pieces. The edges are drawn in pen order, so each new edge touches one already drawn, as a thin magenta outline on black (the way the puzzle draws its marks).
@@ -51,11 +53,22 @@ So line drawings do get a head start when nothing in the puzzle fits, and the lo
 
 ## Limits
 
-- Every puzzle is the posted image, sometimes with the logo moved. The other 1,475 marks are the same in all of them, and nothing here tests other pictures or other logos.
+- Every puzzle is the posted image, sometimes with the logo moved. A moved logo replaces a filled icon, at 85% to 115% of its size, and another filled icon covers its old spot. Every other mark is the same in all of them, and nothing here tests other pictures or other logos.
 - The test on new spots is 6 runs.
 - At a single step, Jev is unsure: the real logo's share is usually 0.1 to 0.5, and "none" takes 0.1 to 0.4. The lock depends on adding the steps up.
 - The controls are two shapes on one puzzle.
 - A run takes about 2.5 minutes and 25 to 30 cents of Jev calls. The 6 runs on new spots took twice as long because of a logging bug, since fixed.
+
+## The game
+
+`docs/` is the page, and `live/server.py` holds the API key. The server accepts only a drawing (edge numbers 1 to 27, or up to 60 strokes on a 400 px pad), which puzzle, and the five marks carried over from the last step, so the key can't be used to ask Jev anything else. The puzzle is the posted one or one of 24 with the logo moved (`puzzles.GAME_SPOTS`). 12 of those have recorded runs, and Jev sees the other 12 for the first time when someone plays one. A freehand stroke is drawn as a band as wide as the logo's lines and outlined the way `strokes.render_outline` outlines the logo. The server asks the same Noul screen and Choice as `build_search.py` and caches the answers by sketch, starting with all 18 recorded runs.
+
+It stops asking Jev after `LIVE_BUDGET_USD` of live spend in total, which it keeps in a file that survives restarts, or `LIVE_USD_PER_HOUR` in one hour, and it allows each visitor `LIVE_STEPS_PER_HOUR` new steps an hour. When it's off, the page answers only drawings Jev has already answered. `site/export.py` builds the page's data from `results/`, and `render.yaml` deploys the server on Render.
+
+```sh
+TYPESAFE_API_KEY=... python live/server.py   # port 8812
+python -m http.server -d docs 8811            # then open 127.0.0.1:8811
+```
 
 ## Running it
 
