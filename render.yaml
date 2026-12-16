@@ -1,0 +1,43 @@
+# The live Jev server for the drawing game, as a Render Blueprint (Dashboard > New > Blueprint, then this repo).
+# Render asks for TYPESAFE_API_KEY when the Blueprint is applied; it never appears in this repo.
+services:
+  - type: web
+    name: jev-live
+    runtime: docker
+    plan: starter            # always on: the 1,476 mark crops take a while to prepare at boot
+    region: virginia
+    numInstances: 1          # one process holds the spend cap and the per-visitor limits
+    healthCheckPath: /health
+    autoDeploy: true
+    buildFilter:             # page-only commits (docs/) don't restart the server
+      paths:
+        - Dockerfile
+        - live/**
+        - build_search.py
+        - inputs.py
+        - jev.py
+        - marks.py
+        - puzzles.py
+        - strokes.py
+        - results/run-*.json
+    disk:
+      name: jev-live-state
+      mountPath: /var/data   # the spend total, the call log and Jev's answers survive restarts and deploys
+      sizeGB: 1
+    envVars:
+      - key: TYPESAFE_API_KEY
+        sync: false
+      - key: LIVE_BUDGET_USD
+        value: "25"
+      - key: LIVE_USD_PER_HOUR
+        value: "4"
+      - key: LIVE_STEPS_PER_HOUR
+        value: "40"
+      - key: LIVE_STATE
+        value: /var/data/state
+      - key: LIVE_REQUIRE_MOUNT
+        value: /var/data
+      - key: LIVE_IP_HEADER
+        value: CF-Connecting-IP
+      - key: LIVE_ORIGINS
+        value: https://maxtarno.github.io

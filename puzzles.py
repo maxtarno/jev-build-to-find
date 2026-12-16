@@ -17,6 +17,8 @@ COUNTS = (0, 1, 2, 3, 5)
 DEV = {k: [3000 + 10 * k + i for i in range(4)] for k in COUNTS}   # used to choose the counting rule
 TEST = {k: [5000 + 10 * k + i for i in range(6)] for k in COUNTS}  # first test (single screen, single Choice)
 TEST2 = {k: [7000 + 10 * k + i for i in range(6)] for k in COUNTS}  # fresh puzzles for the final method
+# the drawing game's "move the logo" puzzles: the 12 one-logo puzzles the search was run on, and 12 more
+GAME_SPOTS = tuple(range(7010, 7022)) + tuple(range(9000, 9011)) + (9012,)
 
 
 def _filled(fg, box) -> float:

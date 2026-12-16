@@ -3,3 +3,5 @@ results/sketch-*.png
 __pycache__/
 /calls.jsonl
 input/
+live/state/
+docs/_qa.html

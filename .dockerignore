@@ -1,0 +1,10 @@
+*
+!build_search.py
+!inputs.py
+!jev.py
+!marks.py
+!puzzles.py
+!strokes.py
+!live/server.py
+!live/requirements.txt
+!results/run-*.json
